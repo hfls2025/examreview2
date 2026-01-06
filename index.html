@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初三综合卷260105 讲评系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 设置面板 -->
+    <div class="settings-panel">
+        <div class="setting-item">
+            <label>字体大小：</label>
+            <button onclick="changeFontSize('decrease')">A-</button>
+            <button onclick="changeFontSize('increase')">A+</button>
+        </div>
+        <div class="setting-item">
+            <label>背景颜色：</label>
+            <select id="bgColor" onchange="changeBackground(this.value)">
+                <option value="linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)">默认渐变</option>
+                <option value="#ffffff">纯白色</option>
+                <option value="#f5f5dc">米黄色</option>
+                <option value="#e8f5e9">淡绿色</option>
+                <option value="#e3f2fd">淡蓝色</option>
+                <option value="#fef5e7">暖黄色</option>
+                <option value="#f0f4f8">浅灰蓝</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- 侧边导航 -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav-list">
+            <li><a href="#" onclick="loadPage('overview')" class="active">考试概况</a></li>
+            <li><a href="#" onclick="loadPage('listening')">听力</a></li>
+            <li><a href="#" onclick="loadPage('reading')">阅读理解</a></li>
+            <li><a href="#" onclick="loadPage('cloze')">完形填空</a></li>
+            <li><a href="#" onclick="loadPage('passage')">语篇填空</a></li>
+            <li><a href="#" onclick="loadPage('word')">单词填空</a></li>
+            <li><a href="#" onclick="loadPage('phrase')">词组填空</a></li>
+        </ul>
+        
+        <!-- 彩蛋触发器 - 隐藏在导航底部 -->
+        <div id="easterEggTrigger" style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); cursor: pointer; opacity: 0.3; transition: opacity 0.3s;">
+            <span style="font-size: 24px;">🎁</span>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content" id="mainContent">
+        <div id="pageContainer"></div>
+    </main>
+
+    <!-- 解析弹窗 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header" id="modal-header"></div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 彩蛋动画容器 -->
+    <div id="easterEgg" class="easter-egg">
+        <div class="easter-egg-content">
+            <div class="emoji-burst">
+                <span class="emoji">💪</span>
+                <span class="emoji">🌟</span>
+                <span class="emoji">🎉</span>
+                <span class="emoji">✨</span>
+                <span class="emoji">🚀</span>
+                <span class="emoji">🏆</span>
+                <span class="emoji">📚</span>
+                <span class="emoji">💯</span>
+                <span class="emoji">🍀</span>
+                <span class="emoji">🌈</span>
+                <span class="emoji">⭐</span>
+                <span class="emoji">💎</span>
+            </div>
+            <h1 class="easter-egg-title">Good Luck on Your Next Exam!</h1>
+            <div class="easter-egg-subtitle">You've got this! ✨</div>
+        </div>
+        <canvas id="snowCanvas"></canvas>
+        <div id="luckyElements"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
